@@ -12,11 +12,12 @@ export const createGetAllUsersResponse = (users: Array<UserDto>) => {
 	return users.map(user => ({ id: user.id, login: user.login, email: user.email }))
 }
 
-export const createGetUserByIdResponse = (user: UserDto) => {
+export const createGetUserByIdResponse = (user: any) => {
 	return {
 		id: user.id,
 		login: user.login,
 		email: user.email,
+		habits: user.habits || [],
 	}
 }
 

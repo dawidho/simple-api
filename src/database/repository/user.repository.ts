@@ -8,6 +8,7 @@ export const findUserById = async (userId: number) => {
 	try {
 		const user = await prismaClient.user.findUnique({
 			where: { id: userId },
+			include: { habits: true },
 		})
 		if (!user) {
 			throw new ResourceNotFoundError(reasons.admin.notFound, `User with ID ${userId} not found`)
