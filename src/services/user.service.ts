@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import * as authService from './auth.service'
 import * as userRepo from '../database/repository/user.repository'
 import { CreateUserBodySchema, UpdateUserBodySchema } from '../schemas/user.schema'
 
@@ -22,7 +23,7 @@ export const getUserById = async (userId: number) => {
 
 export const createUser = async (userData: z.infer<typeof CreateUserBodySchema>) => {
 	try {
-		return await userRepo.createUser(userData)
+		return await authService.registerUser(userData)
 	} catch (error) {
 		throw error
 	}

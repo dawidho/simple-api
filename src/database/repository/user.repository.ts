@@ -24,6 +24,12 @@ export const createUser = async (userData: z.infer<typeof CreateUserBodySchema>)
 	return newUser
 }
 
+export const createUserWithHashedPassword = async (userData: z.infer<typeof CreateUserBodySchema>, hashedPassword: string) => {
+	return await prismaClient.user.create({
+		data: { ...userData, password: hashedPassword },
+	})
+}
+
 export const getAllUsers = async () => {
 	try {
 		return await prismaClient.user.findMany()
@@ -53,4 +59,8 @@ export const deleteUser = async (userId: number) => {
 	} catch (error) {
 		throw new ResourceNotFoundError(reasons.admin.notFound, `Error deleting user with ID ${userId}`)
 	}
+}
+
+export const getUserByLogin = async (login: string) => {
+	return await prismaClient.user.findFirst({ where: { login } })
 }

@@ -1,4 +1,3 @@
-// Routes for Habit
 import { Router } from 'express'
 import { createHabit, deleteHabit, getHabitById, getUserHabits, updateHabit } from '../controllers/habit.controller'
 

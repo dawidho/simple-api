@@ -1,6 +1,7 @@
 import express from 'express'
 import userRoutes from './src/routes/user.routes'
 import habitRoutes from './src/routes/habit.routes'
+import authRoutes from './src/routes/auth.routes'
 import { config } from './src/config/config'
 import { errorHandler } from './src/middlewares/error.handler'
 
@@ -10,6 +11,7 @@ app.use(express.json())
 
 app.use('/v1/api', userRoutes)
 app.use('/v1/api', habitRoutes)
+app.use('/v1/api', authRoutes)
 
 app.use(errorHandler)
 

@@ -1,4 +1,3 @@
-// Schema for Habit validation
 import { z } from 'zod'
 
 export const HabitSchema = z.object({
