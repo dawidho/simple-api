@@ -5,38 +5,15 @@
 	"license": "ISC",
 	"author": "",
 	"type": "commonjs",
-	"main": "index.js",
+	"private": true,
 	"scripts": {
-		"start": "ts-node server.ts",
-		"test": "jest"
+		"start": "npm run start:all",
+		"start:all": "concurrently -n user,habit -c blue,green \"npm --prefix user-service run start\" \"npm --prefix habit-service run start\"",
+		"install:all": "npm install && npm --prefix user-service install && npm --prefix habit-service install"
 	},
-	"dependencies": {
-		"@prisma/adapter-pg": "^7.5.0",
-		"@prisma/client": "^7.5.0",
-		"bcrypt": "^6.0.0",
-		"dotenv": "^17.3.1",
-		"env-var": "^7.5.0",
-		"express": "^5.2.1",
-		"jsonwebtoken": "^9.0.3",
-		"pg": "^8.20.0",
-		"zod": "^4.3.6"
-	},
+	"dependencies": {},
 	"devDependencies": {
-		"@types/bcrypt": "^6.0.0",
-		"@types/express": "^5.0.6",
-		"@types/jest": "^30.0.0",
-		"@types/jsonwebtoken": "^9.0.10",
-		"@types/node": "^25.5.0",
-		"@types/pg": "^8.18.0",
-		"eslint": "^9.39.4",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-prettier": "^5.5.5",
-		"eslint-plugin-react": "^7.37.5",
-		"jest": "^30.3.0",
-		"prettier": "^3.8.1",
-		"prisma": "^7.5.0",
-		"ts-jest": "^29.4.6",
-		"ts-node": "^10.9.2",
-		"typescript": "^5.9.3"
+		"concurrently": "^9.2.1"
 	}
 }
+f
